@@ -1,0 +1,10 @@
+﻿target/
+*.class
+*.log
+.idea/
+.vscode/
+*.iml
+.github/modernize/
+.DS_Store
+Thumbs.db
+desktop.ini
