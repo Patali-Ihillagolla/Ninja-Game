@@ -1,87 +1,115 @@
 # Ninja Girl Adventure
 
-Ninja Girl Adventure is a Java desktop game in which you jump over an approaching enemy, collect treasures, and try to keep playing as the game speeds up. The game window is drawn with Swing/AWT; JavaFX Media is used for audio playback.
+![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-21.0.2-blue)
+![Maven](https://img.shields.io/badge/Build-Maven-red?logo=apachemaven&logoColor=white)
+
+**Ninja Girl Adventure** is a Java desktop runner game built with Swing/AWT and JavaFX Media. Avoid incoming enemies, collect treasures, and survive as the game becomes progressively faster.
+
+## Gameplay
+
+- Press **Enter** to begin.
+- Use **Space** to jump over enemies.
+- Collect treasures that appear along the course.
+- Watch the score, treasure count, level, and next target in the header.
+- Avoid enemy collisions or the run will end.
+- Press **Enter** after game over to restart.
 
 ## Features
 
-- Start screen and keyboard controls
-- Scrolling background and animated player and enemy
-- Jumping, enemy collision, score tracking, and restart after game over
-- Collectible treasures and a treasure-based level display
-- Background music and a jump sound
-
-## Requirements
-
-- JDK 25 or later
-- Apache Maven
-
-The Java version and JavaFX dependencies are configured in `pom.xml`. Maven downloads the dependencies on the first build, so an internet connection may be needed.
-
-## Run the game
-
-From the project root, run:
-
-```shell
-mvn clean javafx:run
-```
-
-To compile and package the project without starting the game:
-
-```shell
-mvn clean package
-```
-
-The main class is `com.library.ninjagame.NinjaGame`. The project currently has no automated test sources.
+- Animated ninja running frames
+- Scrolling background
+- Moving enemy and increasing enemy speed
+- Jump physics and collision detection
+- Treasure collection and level tracking
+- Start, game-over, and restart screens
+- Background and jump audio
 
 ## Controls
 
 | Key | Action |
-| --- | --- |
-| `Enter` | Start the game; after game over, start a new game |
+|:---|:---|
+| `Enter` | Start the game or restart after game over |
 | `Space` | Jump |
 
-Avoid colliding with the enemy. Collect treasures as they appear to increase your treasure count and level.
+## Requirements
 
-## Project layout
+Before running the project, install:
+
+- **JDK 25**
+- **Apache Maven 3.9+** (or a compatible recent Maven release)
+
+Java and JavaFX settings are defined in [`pom.xml`](pom.xml). Maven may need an internet connection the first time it downloads dependencies.
+
+## Run the Game
+
+Clone the repository and change into the project directory:
+
+```bash
+git clone https://github.com/Patali-Ihillagolla/Ninja-Game.git
+cd Ninja-Game
+```
+
+Launch the application with Maven:
+
+```bash
+mvn clean javafx:run
+```
+
+The application's entry point is [`NinjaGame`](src/main/java/com/library/ninjagame/NinjaGame.java).
+
+## Build
+
+Compile and package the project:
+
+```bash
+mvn clean package
+```
+
+The build creates output in the `target/` directory.
+
+## Project Structure
 
 ```text
-.
+Ninja-Game/
 ├── pom.xml
 ├── README.md
-└── src
-    └── main
-        ├── java
-        │   └── com/library/ninjagame
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/library/ninjagame/
         │       ├── NinjaGame.java
         │       ├── game.java
         │       ├── player.java
         │       ├── enemy.java
         │       └── treasure.java
-        └── resources
-            └── resources
-                ├── animation images
-                ├── background and character images
-                └── audio files
+        └── resources/
+            └── resources/
+                ├── Run__1.png ... Run__10.png
+                ├── background.jpg
+                ├── enemy.gif
+                ├── treasure.png
+                ├── jump.mp3
+                └── ontheway.m4a
 ```
 
-### Main classes
+## Main Components
 
-- `NinjaGame` starts the application.
-- `game` creates the window and handles the game loop, drawing, keyboard input, scoring, collisions, and audio.
-- `player` loads and draws the running animation and stores the player's jump state.
-- `enemy` loads and draws the enemy.
-- `treasure` loads and draws the treasure and stores its position.
+| Component | Responsibility |
+|:---|:---|
+| [`NinjaGame`](src/main/java/com/library/ninjagame/NinjaGame.java) | Application entry point |
+| [`game`](src/main/java/com/library/ninjagame/game.java) | Window, game loop, input, collision, scoring, and audio |
+| [`player`](src/main/java/com/library/ninjagame/player.java) | Ninja animation and jump state |
+| [`enemy`](src/main/java/com/library/ninjagame/enemy.java) | Enemy image and movement settings |
+| [`treasure`](src/main/java/com/library/ninjagame/treasure.java) | Treasure image and position |
 
-## Resources
+## Assets
 
-Game assets are stored in `src/main/resources/resources/` and are loaded from the classpath. Keep the directory and filenames unchanged unless you also update the corresponding resource paths in the Java code.
+Game assets are stored in [`src/main/resources/resources/`](src/main/resources/resources). They are loaded from the Java classpath, so paths and filenames must remain consistent with the resource-loading code.
 
-The current code directly loads the player frames `Run__1.png` through `Run__10.png`, `background.jpg`, `enemy.gif`, `treasure.png`, `jump.mp3`, and `ontheway.m4a`. Other animation frames and media files are also bundled in the project; they are not currently loaded by the Java source.
+The active code loads the running frames `Run__1.png` through `Run__10.png`, `background.jpg`, `enemy.gif`, `treasure.png`, `jump.mp3`, and `ontheway.m4a`. Additional animations and media are included in the resources directory but are not all used by the current implementation.
 
-## Contributing
+## Testing
 
-For team changes, create a short-lived branch for your work, commit related changes with clear messages, and open a pull request against the shared default branch. Coordinate changes to `game.java` and resource paths with teammates because the main game class refers to the player, enemy, treasure, and bundled assets.
+This project currently has no automated test suite or test source directory.
 
-## License and asset credits
-
-No project license or asset-attribution document was present when this README was written. Before publishing the repository publicly, confirm that you have permission to share the source code and every bundled image and audio file. Add the appropriate license and asset credits if required.
